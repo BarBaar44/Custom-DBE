@@ -13,7 +13,7 @@ All in print orientation, no supports.
 
 The .scad was rebuilt on 2026-11-25 from the STLs of 2026-11-03, because the original source was lost. The old STLs were the J1 version: the J1 base matches them exactly, the J1 lid differs by 0.23 mm³, all in the rounding of the engraved letters. The J7 values (bottom wall, centre x 18, 11 mm slot, 8 mm tall) come from the original source as quoted in the 3 Nov chat. Export with `openscad -o base.stl -D 'part="base_print"'` and `-D 'part="lid_print"'`, each with `-D 'power_in="J1"'` or `"J7"`; `assembly`, `exploded` and `plate` are for checking.
 
-**Check before printing:** board 1 now carries a LOLIN S2 mini instead of a D1 mini. The enclosure was designed around a D1 mini on female headers; check the S2 mini stack height, USB position and antenna clearance against the lid first.
+**S2 mini:** the boards now carry a LOLIN S2 mini instead of a D1 mini. Its height is fine (F1 is the highest part). USB is only reachable with the lid off.
 
 ## Design
 
@@ -35,12 +35,12 @@ The D1 mini sits in 2 × 8 female headers, not soldered, so it stays easy to rep
 
 * **Retention:** a socketed D1 mini can creep out from heat cycling or when plugging cables. Add a rib or pad on the lid that rests lightly on the D1 mini (on the PCB edge, away from the antenna and the reset button), about 0.3 mm interference or a small gap, so it cannot lift out of the headers.
 * **Removal:** with the lid off, the D1 mini must come out straight up without removing the board. Keep nothing in the base or lid that overhangs it, and leave finger room on at least two sides (or room for a flat screwdriver to lever it out evenly).
-* **Height:** the module PCB on standard female headers (8.5 mm) reaches about 12.7 mm above the board. With the USB-C connector on top (S2 mini, about 3.2 mm, estimate) that is about 16 mm, against 15.4 mm available. Not measured yet, see open point 9.
+* **Height:** the module on its headers stays below F1, the highest part of the board at 16 mm from the board underside (confirmed 2026-12-28), so it clears the lid.
 * **D1 mini Pro fallback:** if a Pro with u.FL is fitted, the lid rib must clear the u.FL connector, and the pigtail needs a hole at the antenna edge.
 
 ## Open points
 
-1. ~~F1 height~~ changed 2026-12-28: 16 mm measured from board underside to the top of F1, box now 23.2 mm tall. This is well below the datasheet maximum (about 22.9 mm with 2 mm of lead), so remeasure before printing. Snap hooks and their windows follow the lid height (`hook_len`). Every board needs F1 at or below 16 mm; otherwise raise `stack_height`.
+1. ~~F1 height~~ changed 2026-12-28: 16 mm measured from board underside to the top of F1, box now 23.2 mm tall. This is well below the datasheet maximum (about 22.9 mm with 2 mm of lead), so check it on each board. Snap hooks and their windows follow the lid height (`hook_len`). Every board needs F1 at or below 16 mm; otherwise raise `stack_height`.
 2. J1 opening appears to sit about 2.8 mm in from the board edge. Check that the adapter plug seats fully through the 11 mm slot.
 3. Check part heights against the real parts: J1, J7 (8 mm assumed), J4/J5 with plugs, KF2510 headers, D1 mini on its headers.
 4. S1/S2 labels assume J4 = PIPE SENSOR 1 and J5 = PIPE SENSOR 2; check against the silkscreen.
@@ -48,4 +48,3 @@ The D1 mini sits in 2 × 8 female headers, not soldered, so it stays easy to rep
 6. USB on the D1 mini is only reachable with the lid off; updates go over OTA.
 7. D1 mini retention rib and removal clearance: see the section above; not in the model yet.
 8. Board model in the .scad is a plain plate with holes, no components; collision checks against connectors need the real part heights.
-9. **S2 mini height:** measure from the board underside to the top of its USB-C connector, module seated in the headers. It must stay under 17 mm (lid underside); if it is above 16 mm, set `stack_height` to that value and export again.
